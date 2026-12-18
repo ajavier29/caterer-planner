@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caterer Planner</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c8321e">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="claude:search" content="A phone-style planner app for caterers with a dashboard, an event calendar, a menu picker and settings. Users create events with contact details and packs, pick dishes, packages or food packs, then track payments by cash, GCash, Maya or bank with a QR showing the amount. A menu tab lists dishes by type with editable price per pax, and settings export or import the data as a backup. Bold tomato-red header, white cards and a bottom tab bar like a mobile booking app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=DM+Sans:wght@400;500;700&family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;700&family=Nunito:wght@400;500;700;800&family=Quicksand:wght@400;500;700&family=Playfair+Display:wght@700;800&family=Lato:wght@400;700&family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&family=Fredoka:wght@500;600;700&family=Oswald:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15110f);--card:light-dark(#f6f1ec,#221b18);--ink:light-dark(#1d1512,#f6ede7);--mut:light-dark(#6e615a,#b5a79f);--line:light-dark(#e7ddd5,#3b312c);--red:light-dark(#c8321e,#d9452f);--mus:#f2b705;--on:#fff;--band:light-dark(#c8321e,#b52c1b);--bandink:#fff;--pri:light-dark(#c8321e,#e8604a)}
+:root[data-ctheme=olive]{--band:light-dark(#5f6b2a,#4a5420);--bandink:#fff;--pri:light-dark(#5f6b2a,#b3c266);--mus:#e3a64a;--bg:light-dark(#fff,#121310);--card:light-dark(#f1f1e4,#20221a);--line:light-dark(#e0e0cc,#363929);--mut:light-dark(#62664f,#adb197);--ink:light-dark(#1d1f12,#f0f1e4)}
+:root[data-ctheme=yellow]{--band:light-dark(#f8e38f,#5a4d12);--bandink:light-dark(#3a3005,#fff3c4);--pri:light-dark(#9a7700,#f3d66b);--mus:#ee7d62;--bg:light-dark(#fffefa,#14120a);--card:light-dark(#fcf6da,#25210f);--line:light-dark(#efe4b5,#3d3620);--mut:light-dark(#6c6440,#b8ae86);--ink:light-dark(#2a2405,#f8f2d8)}
+:root[data-ctheme=beach]{--band:light-dark(#17808f,#135f6b);--bandink:#fff;--pri:light-dark(#17808f,#5cc6d4);--mus:#f4c58a;--bg:light-dark(#fff,#0f1a1c);--card:light-dark(#f4efe3,#182628);--line:light-dark(#e6dcc6,#2b3d40);--mut:light-dark(#5e6a68,#9fb6b8);--ink:light-dark(#12292d,#e9f4f4)}
+:root[data-ctheme=blue]{--band:light-dark(#c3dff6,#24415a);--bandink:light-dark(#173350,#dcecfb);--pri:light-dark(#2f6fa8,#8cc0ee);--mus:#f2a7b8;--bg:light-dark(#fff,#10161e);--card:light-dark(#eef5fc,#18222f);--line:light-dark(#d5e5f3,#2a3a4d);--mut:light-dark(#566577,#a3b4c7);--ink:light-dark(#122236,#e8f1fa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--fh:Archivo,system-ui,sans-serif;--fb:'DM Sans',system-ui,sans-serif}
+:root[data-font=clean]{--fh:'Poppins',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif}
+:root[data-font=friendly]{--fh:'Nunito',system-ui,sans-serif;--fb:'Nunito',system-ui,sans-serif}
+:root[data-font=rounded]{--fh:'Quicksand',system-ui,sans-serif;--fb:'Quicksand',system-ui,sans-serif}
+:root[data-font=elegant]{--fh:'Playfair Display',Georgia,serif;--fb:'Lato',system-ui,sans-serif}
+:root[data-font=classic]{--fh:'Merriweather',Georgia,serif;--fb:'Source Sans 3',system-ui,sans-serif}
+:root[data-font=playful]{--fh:'Fredoka',system-ui,sans-serif;--fb:'Nunito',system-ui,sans-serif}
+:root[data-font=bold]{--fh:'Oswald',system-ui,sans-serif;--fb:'Roboto',system-ui,sans-serif}
+:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:var(--fh);line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>try{const t=localStorage.getItem('caterer-theme');if(t)document.documentElement.dataset.ctheme=t;const f=localStorage.getItem('caterer-font');if(f)document.documentElement.dataset.font=f;const m=localStorage.getItem('caterer-mode');if(m==='light'||m==='dark')document.documentElement.dataset.mode=m}catch(e){}</script>
+</head>
+<body>
+<style>
+.top{background:var(--band);color:var(--bandink)}
+.top .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:22px;padding-bottom:18px}
+.top small{opacity:.85;font-size:14px}
+.top h1{font-size:clamp(30px,7vw,40px);font-weight:800}
+.pill{font-size:13px;background:color-mix(in srgb,var(--bandink) 16%,transparent);padding:4px 10px;border-radius:99px;white-space:nowrap}
+</style>
+<header class="top"><div class="wrap"><div><small id="bizName">My Catering</small><h1 id="ttl">Dashboard</h1></div><span class="pill" id="store">Opening…</span></div></header>
+
+<style>
+main.wrap{padding-top:18px;padding-bottom:24px}
+.btn{border:0;border-radius:12px;min-height:44px;padding:10px 16px;font-weight:700;background:var(--card);display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--band);color:var(--bandink)}
+.btn.acc{background:var(--mus);color:#1d1512}
+.btn.ghost{background:transparent;border:1.5px solid var(--line)}
+.btn.danger{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.card{background:var(--card);border-radius:16px;padding:16px}
+.sec{margin:22px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sec h2{font-size:20px}
+.mut{color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:620px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stat b{display:block;font:800 clamp(20px,5.5vw,30px)/1.1 var(--fh)}
+.stat span{font-size:13px;color:var(--mut)}
+.next{background:var(--ink);color:var(--bg);border-radius:18px;padding:18px}
+.next h3{font-size:clamp(24px,6vw,32px);margin:6px 0}
+.next .mut{color:inherit;opacity:.75}
+.next .btn{background:rgba(127,127,127,.22);color:inherit}
+.next .btn.acc{background:var(--mus);color:#1d1512}
+.ev{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:var(--card);margin-bottom:8px;width:100%;text-align:left;border:0}
+.dt{flex:none;width:52px;text-align:center;border-radius:10px;background:var(--bg);padding:6px 0;line-height:1.1}
+.dt small{display:block;font-size:12px;color:var(--pri);font-weight:700}
+.dt b{font:800 22px var(--fh)}
+.ev .info{flex:1}
+.ev .info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev .info span{font-size:14px;color:var(--mut)}
+.ev .info .chip{color:#fff;font-size:12px;margin-top:4px}
+.ev .amt{text-align:right;font-weight:700;font-size:15px}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;color:#fff}
+.st-Inquiry{background:#7a6f69}.st-Confirmed{background:#1f6f8b}.st-Paid{background:#3f8f3a}.st-Done{background:#4b4140}
+.perbar{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.perlbl{font:800 17px var(--fh);min-width:76px;text-align:center;white-space:nowrap}
+.collect{display:block;width:100%;text-align:left;border:0;border-radius:18px;background:var(--ink);color:var(--bg);padding:18px;margin-bottom:10px}
+.collect span{font-size:14px;opacity:.8}
+.collect b{display:block;font:800 clamp(32px,9vw,46px)/1.1 var(--fh);color:var(--mus);margin:4px 0}
+.collect small{font-size:14px;opacity:.85}
+.agrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:var(--card);border-radius:14px;padding:14px;margin-bottom:6px}
+.agrow .info{flex:1}
+.agrow small{display:block;color:var(--mut);font-size:13px}
+.empty{text-align:center;padding:28px 16px}
+.empty p{margin:6px 0 14px}
+</style>
+<main class="wrap" id="view"><div class="skel"></div><div class="skel"></div><div class="skel" style="height:160px"></div></main>
+
+<style>
+.cal-h{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.cal-h h2{flex:1;font-size:22px}
+.nav{width:44px;height:44px;border-radius:12px;border:0;background:var(--card);font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wd{text-align:center;font-size:12px;color:var(--mut);font-weight:700;padding:4px 0}
+.day{aspect-ratio:1/1.05;border:0;border-radius:12px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:6px 2px;font-weight:700;font-size:15px}
+.day.out{opacity:.35}
+.day.today{box-shadow:inset 0 0 0 2px var(--mus)}
+.day.sel{background:var(--band);color:var(--bandink)}
+.dots{display:flex;gap:3px;margin-top:auto;margin-bottom:4px;flex-wrap:wrap;justify-content:center}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--pri)}
+.day.sel .dots i{background:var(--bandink)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.cat{flex:none;border:1.5px solid var(--line);background:transparent;border-radius:99px;padding:8px 14px;min-height:40px;font-weight:700;font-size:14px}
+.cat.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cat i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.grp{margin-top:18px}
+.grp h3{font-size:17px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.grp h3 i{width:12px;height:12px;border-radius:4px}
+.mi{display:flex;align-items:center;gap:12px;padding:12px;background:var(--card);border-radius:14px;margin-bottom:6px}
+.mi .info{flex:1}
+.mi .info b{display:block}
+.mi .info span{font-size:14px;color:var(--mut)}
+.price{font-weight:700;white-space:nowrap}
+.search{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:10px 14px;font-size:16px;margin-bottom:10px}
+</style>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;max-width:180px;border:0;background:transparent;padding:8px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--mut);min-height:60px}
+.tabs svg{width:24px;height:24px}
+.tabs button.on{color:var(--pri)}
+</style>
+<nav class="tabs" aria-label="Main">
+<button data-go="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Dashboard</button>
+<button data-go="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</button>
+<button data-go="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14h16a8 8 0 0 0-16 0zM2 18h20M12 6V4"/></svg>Menu</button>
+<button data-go="app-settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+</nav>
+
+<style>
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:10;overflow-y:auto;padding-bottom:40px}
+.sheet[hidden],.dlg[hidden]{display:none}
+.bar{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
+.bar b{flex:1;text-align:center;font:800 18px var(--fh)}
+.bill{position:sticky;top:60px;z-index:2;background:var(--band);color:var(--bandink)}
+.bill .wrap{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.bill strong{font:800 clamp(26px,7vw,36px)/1 var(--fh)}
+.bill small{opacity:.9;font-size:14px}
+.fs{margin:18px 0}
+.fs h3{font-size:17px;margin-bottom:10px}
+label.f{display:block;margin-bottom:12px;font-size:14px;font-weight:700;color:var(--mut)}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:4px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:10px 12px;font-size:16px;font-weight:400;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pick{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--card);margin-bottom:6px;cursor:pointer}
+.pick input{width:22px;height:22px;accent-color:var(--pri);flex:none}
+.pick .info{flex:1}
+.pick.on{box-shadow:inset 0 0 0 2px var(--pri)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:12px;background:var(--card);border-radius:14px;margin-bottom:6px}
+.prow small{display:block;color:var(--mut);font-size:13px}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:40px;height:40px;border-radius:10px;border:0;background:var(--bg);font-size:20px;font-weight:700}
+.step input{width:64px;height:40px;text-align:center;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:16px}
+.prow .sub{font-weight:700}
+.prow .x{border:0;background:transparent;color:var(--red);font-weight:700;font-size:14px;min-height:36px;justify-self:end}
+.dlg{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;overflow-y:auto}
+.dlg .card{max-width:380px;width:100%;background:var(--bg)}
+.dlg .card.wide{max-width:440px}
+.hero{background:var(--band);color:var(--bandink)}
+.hero .wrap{padding-top:18px;padding-bottom:20px}
+.hero h2{font-size:clamp(28px,7vw,40px);font-weight:800;margin:8px 0 4px}
+.money3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.money3 b{display:block;font:800 clamp(17px,4.6vw,24px)/1.15 var(--fh)}
+.money3 span{font-size:13px;color:var(--mut)}
+.prog{height:10px;border-radius:99px;background:var(--bg);margin:14px 0;overflow:hidden}
+.prog i{display:block;height:100%;background:#3f8f3a;border-radius:99px}
+.pay{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.pay .info{flex:1}
+.pay small{color:var(--mut)}
+.pay .x{border:0;background:transparent;color:var(--red);font-weight:700;font-size:14px;min-height:36px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut)}
+td.n,th.n{text-align:right;white-space:nowrap}
+tfoot td{font-weight:700;border-bottom:0}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.seg button{border:1.5px solid var(--line);background:transparent;border-radius:12px;min-height:46px;font-weight:700;font-size:14px;padding:4px}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qr{background:var(--card);border-radius:14px;padding:14px;text-align:center;margin-bottom:12px}
+.qr .code{background:#fff;display:inline-block;border-radius:10px;padding:6px;line-height:0}
+.qr svg{width:220px;height:220px;max-width:100%}
+.qr b{display:block;font:800 22px var(--fh);margin-top:8px}
+.req{color:var(--red)}
+.acct{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.acct:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.ok{color:#3f8f3a;font-weight:700}
+.fonts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fo{border:1.5px solid var(--line);background:var(--bg);border-radius:16px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:44px}
+.fo.on{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.fo .fa{font-size:24px;font-weight:700;line-height:1.15}
+.fo .fn{font-weight:700;font-size:15px}
+.fo small{color:var(--mut);font-size:12px}
+.fo,.fo *{transition:transform .16s}
+.fo:active{transform:scale(.965)}
+body,h1,h2,h3{transition:font-family 0s}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.th{border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:8px 8px 10px;font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:8px;align-items:stretch;min-height:44px}
+.th.on{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.sw{display:block;height:42px;border-radius:9px;position:relative}
+.sw i{position:absolute;right:8px;bottom:8px;width:16px;height:16px;border-radius:50%}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+textarea.code{width:100%;min-height:120px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:10px;font:13px/1.4 ui-monospace,monospace}
+</style>
+<div class="sheet" id="sheet" hidden></div>
+<div class="dlg" id="dlg" hidden></div>
+<style>
+/* motion + polish */
+body{-webkit-font-smoothing:antialiased;transition:background-color .4s,color .4s}
+.top{position:relative;overflow:hidden;border-radius:0 0 28px 28px;transition:background-color .4s,color .4s}
+.top::before,.top::after{content:'';position:absolute;border-radius:50%;pointer-events:none;background:color-mix(in srgb,var(--bandink) 9%,transparent)}
+.top::before{width:220px;height:220px;right:-60px;top:-110px;animation:drift 14s ease-in-out infinite alternate}
+.top::after{width:120px;height:120px;right:90px;top:30px;animation:drift 10s ease-in-out infinite alternate-reverse}
+.top .wrap{position:relative}
+@keyframes drift{to{transform:translate(-26px,18px) scale(1.08)}}
+#ttl.swap{animation:ttl .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes ttl{from{opacity:0;transform:translateY(10px)}}
+.card,.ev,.mi,.agrow,.pick,.prow,.day,.stat{transition:background-color .4s,box-shadow .25s,transform .18s}
+.card,.ev,.mi,.agrow,.pick,.prow{border-radius:20px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 28px -18px rgba(0,0,0,.28)}
+.ev,.agrow{cursor:pointer}
+.btn,.ev,.agrow,.day,.cat,.seg button,.th,.fo,.nav,.tabs button,.pick,.step button,.collect,.mi{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.btn,.ev,.agrow,.day,.cat,.seg button,.th,.nav,.step button,.collect{transition:transform .16s cubic-bezier(.2,.8,.2,1),background-color .25s,color .25s,box-shadow .25s,border-color .25s}
+.btn:active,.ev:active,.agrow:active,.day:active,.cat:active,.seg button:active,.th:active,.nav:active,.step button:active,.collect:active{transform:scale(.965)}
+@media (hover:hover){.ev:hover,.agrow:hover,.mi:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 16px 32px -18px rgba(0,0,0,.35)}}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.18;transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.pop{animation:pop .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.in-r{animation:inR .42s cubic-bezier(.2,.8,.2,1)}.in-l{animation:inL .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes inR{from{opacity:0;transform:translateX(34px)}}@keyframes inL{from{opacity:0;transform:translateX(-34px)}}
+.bump{animation:bump .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{40%{transform:scale(1.035)}}
+/* tab bar */
+.tabs{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);transition:background-color .4s}
+.tabs button::before{content:'';position:absolute;top:6px;left:50%;width:58px;height:32px;margin-left:-29px;border-radius:99px;background:color-mix(in srgb,var(--pri) 16%,transparent);transform:scale(.3);opacity:0;transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .25s}
+.tabs button.on::before{transform:none;opacity:1}
+.tabs svg{position:relative;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.tabs button.on svg{transform:translateY(-1px) scale(1.1)}
+/* sheets + dialogs */
+.sheet{transform:translateY(100%);transition:transform .42s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.sheet.open{transform:none}
+.sheet.closing{pointer-events:none}
+.sheet .swapin{animation:inR .38s cubic-bezier(.2,.8,.2,1)}
+.dlg{transition:background-color .2s}
+.dlg.show{animation:fade .22s ease-out}
+.dlg.show .card{animation:dpop .34s cubic-bezier(.3,1.4,.5,1)}
+@keyframes fade{from{background:transparent}}
+@keyframes dpop{from{opacity:0;transform:translateY(24px) scale(.94)}}
+.toast{transform:translate(-50%,16px);transition:opacity .25s,transform .35s cubic-bezier(.3,1.5,.5,1);border-radius:99px;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.toast.show{transform:translate(-50%,0)}
+.prog i{transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes grow{from{transform:scaleX(0)}}
+/* hero cards */
+.collect,.next{position:relative;overflow:hidden;border-radius:24px}
+.collect::after,.next::after{content:'';position:absolute;width:260px;height:260px;border-radius:50%;right:-90px;top:-120px;background:radial-gradient(circle,color-mix(in srgb,var(--mus) 38%,transparent),transparent 70%);animation:drift 9s ease-in-out infinite alternate;pointer-events:none}
+.collect>*,.next>*{position:relative}
+.hero{position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;width:240px;height:240px;border-radius:50%;right:-70px;bottom:-130px;background:color-mix(in srgb,var(--bandink) 9%,transparent);animation:drift 12s ease-in-out infinite alternate;pointer-events:none}
+.hero .wrap{position:relative}
+.day.sel{box-shadow:0 8px 18px -8px color-mix(in srgb,var(--band) 80%,transparent)}
+.day.today:not(.sel) b,.day.today:not(.sel){color:var(--pri)}
+.pick.on{background:color-mix(in srgb,var(--pri) 9%,var(--card))}
+/* skeleton */
+.skel{height:84px;border-radius:20px;margin-bottom:10px;background:linear-gradient(90deg,var(--card) 30%,color-mix(in srgb,var(--card) 60%,var(--bg)) 50%,var(--card) 70%);background-size:300% 100%;animation:shim 1.2s linear infinite}
+@keyframes shim{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none}.top::before,.top::after,.collect::after,.next::after,.hero::after{animation:none}}
+</style>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+const CATS=[['beef','Beef','#9b2f1f'],['fish','Fish','#1f6f8b'],['chicken','Chicken','#c98f00'],['pork','Pork','#d45d79'],['seafood','Seafood','#e2622f'],['vegetables','Vegetables','#3f8f3a'],['packages','Packages','#5b3e8a'],['foodpacks','Food packs','#0f7a6a'],['services','Services & rentals','#6b5a4e']];
+const CAT=Object.fromEntries(CATS.map(c=>[c[0],c]));
+const unitOf=c=>c==='services'?'unit':'pax';
+const STATUS=['Inquiry','Confirmed','Paid','Done'];
+const FONTS=[["modern", "Modern", "Archivo", "DM Sans"], ["clean", "Clean", "Poppins", "Inter"], ["friendly", "Friendly", "Nunito", "Nunito"], ["rounded", "Rounded", "Quicksand", "Quicksand"], ["elegant", "Elegant", "Playfair Display", "Lato"], ["classic", "Classic", "Merriweather", "Source Sans 3"], ["playful", "Playful", "Fredoka", "Nunito"], ["bold", "Bold", "Oswald", "Roboto"]];
+const THEMES=[['red','Red','#c8321e','#f2b705'],['olive','Olive','#5f6b2a','#e3a64a'],['yellow','Pastel yellow','#f8e38f','#ee7d62'],['beach','Beach','#17808f','#f4c58a'],['blue','Pastel blue','#c3dff6','#f2a7b8']];
+const ROUTES={dashboard:'Dashboard',calendar:'Calendar',menu:'Menu','app-settings':'Settings'};
+const LS='caterer-planner-v1';
+const DEF={biz:'My Catering',cur:'₱',packs:50};
+const SAMPLE=[['beef','Beef Caldereta',180,'Tomato-braised beef with liver sauce'],['beef','Beef with Broccoli',170,'Stir-fried in oyster sauce'],['beef','Beef Kare-Kare',195,'Peanut stew with bagoong'],['fish','Fish Fillet with Tartar',140,'Crispy cream dory'],['fish','Sweet and Sour Lapu-Lapu',190,'Whole grouper, sweet and sour sauce'],['chicken','Chicken Cordon Bleu',150,'Ham and cheese roll, cream sauce'],['chicken','Chicken Inasal',130,'Grilled, annatto and lemongrass'],['chicken','Buttered Chicken',125,'Garlic butter glaze'],['pork','Lechon Kawali',150,'Crispy pork belly, liver sauce'],['pork','Pork Menudo',130,'Tomato stew with potatoes'],['pork','Pork Barbecue',120,'Sweet grilled skewers'],['seafood','Garlic Butter Shrimp',210,'Shell-on shrimp in garlic butter'],['seafood','Seafood Paella',180,'Saffron rice, mussels, squid'],['seafood','Calamares',160,'Fried squid rings, vinegar dip'],['vegetables','Chopsuey',90,'Mixed vegetables with quail eggs'],['vegetables','Pinakbet',85,'Ilocano vegetables, bagoong'],['vegetables','Lumpiang Sariwa',95,'Fresh spring roll, peanut sauce'],['packages','Package A · Classic',350,'Rice, 1 beef, 1 chicken, 1 pork, pasta, dessert, drinks'],['packages','Package B · Premium',480,'Rice, 2 beef, 1 fish, 1 chicken, 1 seafood, pasta, salad, dessert, drinks'],['packages','Kiddie Party Package',280,'Spaghetti, fried chicken, hotdog on stick, juice'],['foodpacks','Packed Lunch · Chicken',120,'Rice, chicken, vegetable side, bottled water'],['foodpacks','Packed Lunch · Pork',125,'Rice, pork barbecue, atchara, bottled water'],['foodpacks','Merienda Pack',75,'Pancit, puto, juice'],['services','Tables and Chairs Set',150,'1 round table, 8 Tiffany chairs, cloth and cover'],['services','Waiter Service',800,'Per waiter, 5 hours'],['services','Sound System',3500,'Speakers, 2 mics, basic lights'],['services','Venue Styling',8000,'Stage backdrop, centerpieces, entrance arch']];
+
+let S={menus:{},events:{},settings:{...DEF}};
+let mode=null,dbx=null,base='',restore=null;
+let route='dashboard',calY,calM,selDay,menuCat='all',menuQ='';
+let draft=null,pickCat='beef',mdraft=null;
+const $=id=>document.getElementById(id);
+const view=$('view'),sheet=$('sheet'),dlg=$('dlg');
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const pdate=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const t12=t=>{if(!t)return '';let [h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+pad(m)+' '+ap};
+const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0};
+const money=n=>S.settings.cur+(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const total=e=>Object.values(e.items||{}).reduce((a,i)=>a+num(i.price)*num(i.packs),0);
+const paid=e=>(e.payments||[]).reduce((a,p)=>a+num(p.amount),0);
+const bal=e=>Math.round((total(e)-paid(e))*100)/100;
+const PM={cash:'Cash',gcash:'GCash',maya:'Maya',bank:'Bank'};
+function statusErr(e,s){if(s==='Confirmed'&&paid(e)<=0)return 'Record a payment first before setting this event to Confirmed.';if(s==='Paid'&&bal(e)>0)return 'The balance must be fully paid before setting this event to Paid.';return ''}
+let sheetMode='',sumId=null,pay=null,sumBack='';
+const per={kind:'month',y:new Date().getFullYear(),m:new Date().getMonth()};
+const perKey=()=>per.kind==='month'?per.y+'-'+pad(per.m+1):String(per.y);
+const perLabel=()=>per.kind==='month'?MON[per.m]+' '+per.y:String(per.y);
+const perEvents=()=>evList().filter(e=>e.date.startsWith(perKey()));
+const coll={scope:'period',tab:'all',ag:''};
+const agKey=e=>e.agencyId||('n:'+(e.agency||'Unnamed agency'));
+const evList=()=>Object.values(S.events).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+const menuList=()=>Object.values(S.menus).sort((a,b)=>a.name.localeCompare(b.name));
+const msgr=v=>{v=String(v||'').trim();if(!v)return '';if(/^https:\/\//i.test(v))return v;if(/^http:\/\//i.test(v))return 'https://'+v.slice(7);if(/^(www\.)?(m\.me|facebook\.com|messenger\.com)\//i.test(v))return 'https://'+v.replace(/^www\./i,'');if(/^[\w.]+$/.test(v))return 'https://m.me/'+v;return ''};
+const telHref=v=>'tel:'+String(v||'').replace(/[^\d+]/g,'');
+
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
+function ask(msg,ok='Delete'){return new Promise(r=>{dlg.innerHTML=`<div class="card"><p style="margin-top:0">${esc(msg)}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-a="0">Cancel</button><button class="btn pri" data-a="1">${esc(ok)}</button></div></div>`;showDlg();dlg.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;dlg.hidden=true;r(a.dataset.a==='1')}})}
+
+/* ---------- storage ---------- */
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function useLocal(){if(mode)return;mode='local';try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d){S.menus=d.menus||{};S.events=d.events||{};S.settings={...DEF,...(d.settings||{})}}}catch(e){}ready()}
+async function put(type,obj){
+  if(type==='settings')S.settings=obj;else S[type+'s'][obj.id]=obj;
+  if(mode==='cloud'){try{await dbx.doc(base+'/'+(type==='settings'?'settings':obj.id)).set({...obj,kind:type})}catch(e){toast('Could not save. Try again.')}}
+  else saveLocal();
+  render();
+}
+async function del(type,id){
+  delete S[type+'s'][id];
+  if(mode==='cloud'){try{await dbx.doc(base+'/'+id).delete()}catch(e){toast('Could not delete.')}}else saveLocal();
+  render();
+}
+function applySnap(snap){
+  const m={},ev={};let st={...DEF};
+  snap.docs.forEach(d=>{const x={...d.data()};const k=x.kind;delete x.kind;if(k==='menu')m[d.id]={...x,id:d.id};else if(k==='event')ev[d.id]={...x,id:d.id};else if(k==='settings')st={...DEF,...x}});
+  S={menus:m,events:ev,settings:st};
+}
+async function initStore(){
+  if(!window.claude?.use){useLocal();return}
+  const timer=setTimeout(useLocal,9000);
+  try{
+    const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(mode)return;
+    if(!d||!u){clearTimeout(timer);useLocal();return}
+    const id=await u.id();if(mode)return;
+    dbx=d;base='data/users/'+id;
+    d.collection(base).onSnapshot(snap=>{
+      if(!mode){if(snap.metadata?.fromCache&&!snap.docs.length)return;clearTimeout(timer);mode='cloud';applySnap(snap);ready();return}
+      if(mode!=='cloud')return;applySnap(snap);render();if(draft)refreshPick();if(sheetMode==='summary')renderSummary();if(sheetMode==='coll')renderColl();if(pay)qrBox();
+    },()=>{if(!mode){clearTimeout(timer);useLocal()}});
+  }catch(e){if(!mode){clearTimeout(timer);useLocal()}}
+}
+function ready(){
+  $('store').textContent=mode==='cloud'?'Saved to your account':'Saved on this device';
+  render();stagger(view);
+  if(restore?.draft){openEvent(null,restore.draft)}else if(restore?.mdraft){openMenu(null,restore.mdraft)}else if(restore?.sumId){openSummary(restore.sumId)}
+  restore=null;
+}
+
+
+/* ---------- motion ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const ORDER=['dashboard','calendar','menu','app-settings'];
+function stagger(root,dir){
+  if(!root||RM.matches)return;
+  if(dir){root.classList.remove('in-l','in-r');void root.offsetWidth;root.classList.add(dir<0?'in-l':'in-r')}
+  const els=[...root.querySelectorAll('.collect,.stats .stat,.next,.sec,.card,.ev,.mi,.agrow,.pick,.prow,.fs,.grp h3,.themes .th,.perbar,.cal-h,.cats,.empty')].filter(e=>!e.closest('.pop')||e.classList.contains('pop'));
+  els.slice(0,16).forEach((e,i)=>{e.classList.remove('pop');e.style.setProperty('--i',i);void e.offsetWidth;e.classList.add('pop')});
+  countAll(root);
+}
+function tween(el,to,fmt,from=0){
+  if(RM.matches||!el){if(el)el.textContent=fmt(to);return}
+  const t0=performance.now(),d=700;cancelAnimationFrame(el._raf);
+  const step=t=>{const k=Math.min(1,(t-t0)/d),v=from+(to-from)*(1-Math.pow(1-k,3));el.textContent=fmt(k<1?v:to);if(k<1)el._raf=requestAnimationFrame(step)};
+  el._raf=requestAnimationFrame(step);
+}
+function countAll(root){root.querySelectorAll('[data-count]').forEach(el=>{const to=Number(el.dataset.count),f=el.dataset.fmt==='money'?money:(n=>Math.round(n).toLocaleString());tween(el,to,f)})}
+let hideT=0,pendClose=false;
+function showSheet(){
+  clearTimeout(hideT);const wasOpen=sheet.classList.contains('open')&&!sheet.classList.contains('closing');pendClose=false;
+  sheet.classList.remove('closing');sheet.hidden=false;sheet.scrollTop=0;document.body.style.overflow='hidden';
+  if(wasOpen){const w=sheet.querySelector('.bar')?.nextElementSibling;if(w&&!RM.matches){w.classList.remove('swapin');void w.offsetWidth;w.classList.add('swapin')}stagger(sheet);return}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{sheet.classList.add('open');stagger(sheet)}));
+}
+function hideSheetAnimated(){
+  pendClose=true;
+  setTimeout(()=>{if(!pendClose)return;pendClose=false;sheet.classList.add('closing');sheet.classList.remove('open');
+    hideT=setTimeout(()=>{sheet.hidden=true;sheet.classList.remove('closing');sheet.innerHTML='';document.body.style.overflow=''},RM.matches?0:420)},0);
+}
+function showDlg(){const was=!dlg.hidden;dlg.hidden=false;if(was||RM.matches)return;dlg.classList.remove('show');void dlg.offsetWidth;dlg.classList.add('show');clearTimeout(showDlg.t);showDlg.t=setTimeout(()=>dlg.classList.remove('show'),400)}
+function popEls(list){if(RM.matches)return;[...list].slice(0,12).forEach((e,i)=>{e.style.setProperty('--i',i);e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')})}
+function buzz(){try{navigator.vibrate?.(12)}catch(e){}}
+document.addEventListener('pointerdown',e=>{
+  if(RM.matches)return;const b=e.target.closest('.btn,.ev,.agrow,.day,.cat,.seg button,.th,.fo,.nav,.tabs button,.step button,.collect');if(!b)return;
+  const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,s=document.createElement('span');
+  s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+  b.appendChild(s);setTimeout(()=>s.remove(),600);
+},{passive:true});
+{let sx=0,sy=0;view.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+view.addEventListener('touchend',e=>{if(route!=='calendar')return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)calMove(dx<0?1:-1)},{passive:true})}
+function calMove(d){calM+=d;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}rCal();const g=view.querySelector('.grid'),h=view.querySelector('.cal-h h2');if(!RM.matches){[g,h].forEach(x=>{x.classList.remove('in-l','in-r');void x.offsetWidth;x.classList.add(d<0?'in-l':'in-r')})}}
+
+/* ---------- routing ---------- */
+function go(r){if(!ROUTES[r])r='dashboard';const dir=ORDER.indexOf(r)-ORDER.indexOf(route);if(r===route){scrollTo({top:0,behavior:'smooth'});return}route=r;if(location.hash.slice(1)!==r){try{history.replaceState(null,'','#'+r)}catch(e){location.hash=r}}const t=$('ttl');render();scrollTo(0,0);stagger(view,dir||1);if(!RM.matches){t.classList.remove('swap');void t.offsetWidth;t.classList.add('swap')}}
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(ROUTES[h]&&h!==route){route=h;render()}});
+
+function render(){
+  const ct=THEMES.some(t=>t[0]===S.settings.theme)?S.settings.theme:'red';document.documentElement.dataset.ctheme=ct;try{localStorage.setItem('caterer-theme',ct)}catch(e){}
+  const fo=FONTS.some(f=>f[0]===S.settings.font)?S.settings.font:'modern';document.documentElement.dataset.font=fo;try{localStorage.setItem('caterer-font',fo)}catch(e){}
+  const md=['light','dark'].includes(S.settings.mode)?S.settings.mode:'auto';if(md==='auto')delete document.documentElement.dataset.mode;else document.documentElement.dataset.mode=md;try{localStorage.setItem('caterer-mode',md)}catch(e){}
+  $('bizName').textContent=S.settings.biz||'My Catering';
+  $('ttl').textContent=ROUTES[route];
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===route));
+  if(!mode)return;
+  const ae=document.activeElement;if(route==='app-settings'&&ae&&view.contains(ae)&&ae.matches('input:not([type=file]),select,textarea'))return;
+  ({dashboard:rDash,calendar:rCal,menu:rMenu,'app-settings':rSet})[route]();
+}
+
+/* ---------- shared bits ---------- */
+function evRow(e){
+  const d=pdate(e.date);
+  const b=bal(e);
+  return `<button class="ev" data-ev="${esc(e.id)}"><div class="dt"><small>${MON[d.getMonth()]}</small><b>${d.getDate()}</b></div><div class="info"><b>${esc(e.name||'Untitled event')}</b><span>${esc(t12(e.time))} · ${num(e.packs)} packs${e.clientType==='Government'?' · '+esc(agName(e)):''}</span><br><span class="chip st-${esc(e.status||'Inquiry')}">${esc(e.status||'Inquiry')}</span></div><div class="amt"><span class="mut" style="font-weight:500;font-size:13px">Paid</span> ${esc(money(paid(e)))}<br><span class="mut" style="font-weight:500;font-size:13px">${b<0?'Over':'Balance'}</span> <span style="color:${b>0?'var(--red)':'#3f8f3a'}">${esc(money(Math.abs(b)))}</span></div></button>`;
+}
+view.addEventListener('click',e=>{
+  const ev=e.target.closest('[data-ev]');if(ev){openSummary(ev.dataset.ev);return}
+  const a=e.target.closest('[data-act]');if(!a)return;
+  const k=a.dataset.act;
+  if(k==='new')openEvent(null,null,a.dataset.date);
+  else if(k==='go')go(a.dataset.to);
+  else if(k==='sample')loadSample();
+  else if(k==='addmenu')openMenu(null);
+  else if(k==='editmenu')openMenu(a.dataset.id);
+  else if(k==='prev'||k==='next'){calMove(k==='prev'?-1:1)}
+  else if(k==='today'){const t=new Date();calY=t.getFullYear();calM=t.getMonth();selDay=today();rCal()}
+  else if(k==='day'){selDay=a.dataset.date;rCal();view.querySelector('.day.sel')?.classList.add('bump');popEls(view.querySelectorAll('.ev,.grid~p'))}
+  else if(k==='mcat'){menuCat=a.dataset.c;rMenu();popEls(view.querySelectorAll('.grp h3,.mi'))}
+  else if(k==='export')doExport();
+  else if(k==='copy')doCopy();
+  else if(k==='importfile')$('impFile').click();
+  else if(k==='importpaste')doImport($('impText').value);
+  else if(k==='clear')doClear();
+  else if(k==='pk'){per.kind=a.dataset.k;rDash();countAll(view)}
+  else if(k==='pp'){const d=Number(a.dataset.d);if(per.kind==='year')per.y+=d;else{per.m+=d;if(per.m<0){per.m=11;per.y--}if(per.m>11){per.m=0;per.y++}}rDash();countAll(view);const pl=view.querySelector('.perlbl');if(pl&&!RM.matches){pl.classList.add(Number(a.dataset.d)<0?'in-l':'in-r')}}
+  else if(k==='coll'){coll.scope='period';coll.tab='all';coll.ag='';openColl()}
+  else if(k==='mode'){put('settings',{...S.settings,mode:a.dataset.v});toast(a.dataset.v==='auto'?'Mode: follows your phone':'Mode: '+a.dataset.v)}
+  else if(k==='font'){put('settings',{...S.settings,font:a.dataset.v});toast('Font: '+(FONTS.find(f=>f[0]===a.dataset.v)||[])[1])}
+  else if(k==='theme'){put('settings',{...S.settings,theme:a.dataset.v});toast('Theme: '+(THEMES.find(t=>t[0]===a.dataset.v)||[])[1])}
+  else if(k==='agadd')addAgencySetting();
+  else if(k==='agdel'){const gid=a.dataset.id,g=(S.settings.agencies||[]).find(x=>x.id===gid);
+    if(!g)return;const used=Object.values(S.events).filter(ev=>ev.agencyId===gid).length;
+    ask(`Remove "${g.name}" from the list?${used?` ${used} event${used>1?'s':''} will keep the name.`:''}`,'Remove').then(y=>{if(y)put('settings',{...S.settings,agencies:(S.settings.agencies||[]).filter(x=>x.id!==gid)})})}
+  else if(k==='qrup'){qrTarget=a.dataset.k;$('qrFile').click()}
+  else if(k==='qrdel'){ask('Remove the saved '+PM[a.dataset.k]+' QR?','Remove').then(y=>{if(y)setPay(a.dataset.k,'qr','')})}
+});
+let qrTarget='';
+function addAgencySetting(){const i=$('agNew'),n=(i?.value||'').trim();if(!n){toast('Type the agency name');i?.focus();return}
+  const list=S.settings.agencies||[];if(list.some(x=>x.name.toLowerCase()===n.toLowerCase())){toast('That agency is already listed');return}
+  i.value='';i.blur();put('settings',{...S.settings,agencies:[...list,{id:uid('g'),name:n}]});toast('Agency added')}
+
+/* ---------- dashboard ---------- */
+function rDash(){
+  const t=today(),all=evList(),up=all.filter(e=>e.date>=t&&e.status!=='Done');
+  const nx=up[0],pe=perEvents(),pTotal=pe.reduce((a,e)=>a+total(e),0),pPaid=pe.reduce((a,e)=>a+paid(e),0),pPacks=pe.reduce((a,e)=>a+num(e.packs),0),pBal=pe.reduce((a,e)=>a+Math.max(0,bal(e)),0);
+  let h=`<div class="perbar"><div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:0;width:140px"><button data-act="pk" data-k="month" class="${per.kind==='month'?'on':''}">Month</button><button data-act="pk" data-k="year" class="${per.kind==='year'?'on':''}">Year</button></div><span class="sp"></span><button class="nav" data-act="pp" data-d="-1" aria-label="Previous">‹</button><b class="perlbl">${esc(perLabel())}</b><button class="nav" data-act="pp" data-d="1" aria-label="Next">›</button></div>
+  <button class="collect" data-act="coll"><span>Balance to collect · ${esc(perLabel())}</span><b data-count="${pBal}" data-fmt="money">${esc(money(pBal))}</b><small>${(n=>n+' event'+(n===1?'':'s'))(pe.filter(e=>bal(e)>0).length)} with balance · Tap to see private and government collectibles ›</small></button>
+  <div class="stats"><div class="card stat"><b data-count="${pe.length}">${pe.length}</b><span>Events</span></div><div class="card stat"><b data-count="${pPacks}">${pPacks.toLocaleString()}</b><span>Packs</span></div><div class="card stat"><b style="font-size:clamp(16px,4.4vw,24px)" data-count="${pTotal}" data-fmt="money">${esc(money(pTotal))}</b><span>Total booked</span></div><div class="card stat"><b style="font-size:clamp(16px,4.4vw,24px);color:#3f8f3a" data-count="${pPaid}" data-fmt="money">${esc(money(pPaid))}</b><span>Collected</span></div></div>`;
+  h+='<div class="sec"><h2>Next event</h2><button class="btn pri sm" data-act="new">+ New event</button></div>';
+  if(nx){
+    const d=pdate(nx.date),m=msgr(nx.messenger),days=Math.round((d-pdate(t))/864e5);
+    h+=`<div class="next"><span class="chip st-${esc(nx.status||'Inquiry')}">${esc(nx.status||'Inquiry')}</span> <span class="mut">${days===0?'Today':days===1?'Tomorrow':'In '+days+' days'}</span><h3>${esc(nx.name||'Untitled event')}</h3><div class="mut">${d.toLocaleDateString('en-PH',{weekday:'long',month:'long',day:'numeric'})} · ${esc(t12(nx.time))}</div><div style="margin:10px 0 14px;font-size:15px">${num(nx.packs)} packs · ${Object.keys(nx.items||{}).length} item${Object.keys(nx.items||{}).length===1?'':'s'} · <b>${esc(money(total(nx)))}</b> · balance <b>${esc(money(bal(nx)))}</b>${nx.contact?'<br>'+esc(nx.contact):''}${nx.phone?' · '+esc(nx.phone):''}</div><div class="row">${nx.phone?`<a class="btn sm" href="${esc(telHref(nx.phone))}">Call</a>`:''}${m?`<a class="btn sm" href="${esc(m)}" target="_blank" rel="noopener">Messenger</a>`:''}<button class="btn acc sm" data-ev="${esc(nx.id)}">Open event</button></div></div>`;
+  }else h+=`<div class="card empty"><h3>No upcoming events</h3><p class="mut">Book your first event and it will show here.</p><button class="btn pri" data-act="new">+ New event</button></div>`;
+  if(up.length>1){h+='<div class="sec"><h2>Coming up</h2><button class="btn ghost sm" data-act="go" data-to="calendar">Calendar</button></div>'+up.slice(1,6).map(evRow).join('')}
+  if(!Object.keys(S.menus).length)h+=`<div class="sec"><h2>Your menu</h2></div><div class="card empty"><p class="mut">No dishes yet. Add your own, or start from a sample Filipino catering menu you can edit.</p><div class="row" style="justify-content:center"><button class="btn acc" data-act="sample">Load sample menu</button><button class="btn ghost" data-act="addmenu">+ Add dish</button></div></div>`;
+  view.innerHTML=h;
+}
+
+/* ---------- calendar ---------- */
+function rCal(){
+  const first=new Date(calY,calM,1),start=new Date(calY,calM,1-first.getDay()),t=today();
+  const by={};evList().forEach(e=>(by[e.date]=by[e.date]||[]).push(e));
+  let g='';for(let i=0;i<42;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),k=ymd(d),n=(by[k]||[]).length;
+    g+=`<button class="day${d.getMonth()!==calM?' out':''}${k===t?' today':''}${k===selDay?' sel':''}" data-act="day" data-date="${k}" aria-label="${k}${n?', '+n+' events':''}">${d.getDate()}<span class="dots">${'<i></i>'.repeat(Math.min(n,3))}</span></button>`}
+  const list=by[selDay]||[],sd=pdate(selDay);
+  view.innerHTML=`<div class="cal-h"><button class="nav" data-act="prev" aria-label="Previous month">‹</button><h2>${MONL[calM]} ${calY}</h2><button class="btn ghost sm" data-act="today">Today</button><button class="nav" data-act="next" aria-label="Next month">›</button></div>
+  <div class="grid">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(w=>`<div class="wd">${w}</div>`).join('')}${g}</div>
+  <div class="sec"><h2>${sd.toLocaleDateString('en-PH',{weekday:'short',month:'long',day:'numeric'})}</h2><button class="btn pri sm" data-act="new" data-date="${selDay}">+ New event</button></div>
+  ${list.length?list.map(evRow).join(''):'<p class="mut">No events on this day.</p>'}`;
+}
+
+/* ---------- menu tab ---------- */
+function rMenu(){
+  const q=menuQ.toLowerCase(),ms=menuList().filter(m=>(menuCat==='all'||m.cat===menuCat)&&(!q||m.name.toLowerCase().includes(q)));
+  let h=`<div class="row" style="margin-bottom:12px"><span class="mut sp">${Object.keys(S.menus).length} dishes · price per pax</span><button class="btn pri sm" data-act="addmenu">+ Add menu</button></div>
+  <input class="search" id="mq" type="search" placeholder="Search dishes" value="${esc(menuQ)}" aria-label="Search dishes">
+  <div class="cats"><button class="cat${menuCat==='all'?' on':''}" data-act="mcat" data-c="all">All</button>${CATS.map(c=>`<button class="cat${menuCat===c[0]?' on':''}" data-act="mcat" data-c="${c[0]}"><i style="background:${c[2]}"></i>${c[1]}</button>`).join('')}</div>`;
+  if(!Object.keys(S.menus).length)h+=`<div class="card empty" style="margin-top:16px"><h3>Your menu is empty</h3><p class="mut">Add dishes one by one, or load a sample menu and adjust the prices.</p><div class="row" style="justify-content:center"><button class="btn acc" data-act="sample">Load sample menu</button><button class="btn pri" data-act="addmenu">+ Add menu</button></div></div>`;
+  else{
+    CATS.forEach(c=>{const items=ms.filter(m=>m.cat===c[0]);if(!items.length)return;
+      h+=`<div class="grp"><h3><i style="background:${c[2]}"></i>${c[1]} <span class="mut" style="font:500 14px var(--fb)">${items.length}</span></h3>${items.map(m=>`<div class="mi"><div class="info"><b>${esc(m.name)}</b>${m.desc?`<span>${esc(m.desc)}</span>`:''}</div><span class="price">${esc(money(num(m.price)))}<small class="mut"> /${unitOf(m.cat)}</small></span><button class="btn ghost sm" data-act="editmenu" data-id="${esc(m.id)}">Edit</button></div>`).join('')}</div>`});
+    if(!ms.length)h+='<p class="mut" style="margin-top:16px">No dishes match.</p>';
+  }
+  view.innerHTML=h;
+  const mq=$('mq');mq.oninput=()=>{menuQ=mq.value;const p=mq.selectionStart;rMenu();const n=$('mq');n.focus();try{n.setSelectionRange(p,p)}catch(e){}};
+}
+async function loadSample(){
+  for(const [cat,name,price,desc] of SAMPLE){const id=uid('m');await put('menu',{id,cat,name,price,desc})}
+  toast('Sample menu added. Edit prices anytime.');
+}
+
+/* ---------- menu editor ---------- */
+function openMenu(id,restoreDraft){
+  const m=restoreDraft||(id?{...S.menus[id]}:{id:'',cat:menuCat!=='all'?menuCat:'beef',name:'',price:'',desc:''});
+  if(id&&!S.menus[id])return;
+  mdraft=m;sheetMode='menu';sheet.oninput=null;
+  sheet.innerHTML=`<div class="bar"><div class="wrap"><button class="btn ghost sm" data-x="close">Cancel</button><b>${m.id?'Edit menu':'New menu'}</b><button class="btn pri sm" data-x="save">Save</button></div></div>
+  <div class="wrap"><div class="fs">
+  <label class="f">Dish name<input id="m_name" value="${esc(m.name)}" placeholder="e.g. Beef Caldereta" autocomplete="off"></label>
+  <label class="f">Menu type<select id="m_cat">${CATS.map(c=>`<option value="${c[0]}"${m.cat===c[0]?' selected':''}>${c[1]}</option>`).join('')}</select></label>
+  <label class="f" id="m_plbl"><span>${m.cat==='services'?'Price per unit':'Price per pax'}</span> (${esc(S.settings.cur)})<input id="m_price" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(m.price)}" placeholder="0.00"></label>
+  <label class="f">Description or inclusions (optional)<input id="m_desc" value="${esc(m.desc||'')}" placeholder="Short note for clients"></label>
+  </div>${m.id?'<button class="btn danger" data-x="del" style="width:100%">Delete this dish</button>':''}</div>`;
+  showSheet();
+  ['name','cat','price','desc'].forEach(k=>$('m_'+k).addEventListener('input',e=>{mdraft[k]=e.target.value;if(k==='cat')$('m_plbl').firstChild.textContent=e.target.value==='services'?'Price per unit':'Price per pax';snap()}));
+  sheet.onclick=async e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;
+    if(x==='close')closeSheet();
+    else if(x==='save'){const name=mdraft.name.trim();if(!name){toast('Enter a dish name');$('m_name').focus();return}
+      const obj={id:mdraft.id||uid('m'),cat:mdraft.cat,name,price:num(mdraft.price),desc:(mdraft.desc||'').trim()};closeSheet();await put('menu',obj);toast('Menu saved')}
+    else if(x==='del'){if(await ask('Delete "'+mdraft.name+'" from your menu? Events that already include it keep their saved price.')){const i=mdraft.id;closeSheet();await del('menu',i);toast('Dish deleted')}}
+  };
+}
+function closeSheet(){hideSheetAnimated();draft=null;mdraft=null;sumId=null;sheetMode='';sheet.oninput=null;snap()}
+
+/* ---------- event editor ---------- */
+function openEvent(id,restoreDraft,date){
+  if(id&&!S.events[id])return;
+  draft=restoreDraft||(id?JSON.parse(JSON.stringify(S.events[id])):{id:'',name:'',date:date||selDay||today(),time:'11:00',status:'Inquiry',contact:'',phone:'',messenger:'',packs:num(S.settings.packs)||50,items:{},notes:''});
+  draft.items=draft.items||{};draft.payments=draft.payments||[];draft.clientType=draft.clientType||'Private';draft.agencyId=draft.agencyId||'';draft.agency=draft.agency||'';newAg=false;
+  sheetMode='event';sumId=null;
+  const e=draft;
+  sheet.innerHTML=`<div class="bar"><div class="wrap"><button class="btn ghost sm" data-x="close">Cancel</button><b>${e.id?'Edit event':'New event'}</b><button class="btn pri sm" data-x="save">Save</button></div></div>
+  <div class="bill"><div class="wrap"><span>Total bill</span><strong id="billAmt"></strong><small id="billSub"></small></div></div>
+  <div class="wrap">
+  <div class="fs"><h3>Event</h3>
+    <label class="f">Name of event<input id="e_name" value="${esc(e.name)}" placeholder="e.g. Santos Wedding Reception" autocomplete="off"></label>
+    <div class="two"><label class="f">Date<input id="e_date" type="date" value="${esc(e.date)}"></label><label class="f">Time<input id="e_time" type="time" value="${esc(e.time)}"></label></div>
+    <label class="f">Status<select id="e_status">${STATUS.map(s=>`<option${e.status===s?' selected':''}>${s}</option>`).join('')}</select></label>
+    <p class="mut" style="margin:-4px 0 0;font-size:14px">Confirmed needs at least one payment. Paid needs the balance fully paid. Record payments on the event summary after saving.</p>
+  </div>
+  <div class="fs"><h3>Client</h3><div id="clientBox"></div></div>
+  <div class="fs"><h3>Contact</h3>
+    <label class="f">Contact person<input id="e_contact" value="${esc(e.contact)}" placeholder="Full name" autocomplete="off"></label>
+    <label class="f">Contact number<input id="e_phone" type="tel" inputmode="tel" value="${esc(e.phone)}" placeholder="0917 123 4567"></label>
+    <label class="f">Facebook Messenger link<input id="e_messenger" value="${esc(e.messenger)}" placeholder="m.me/username or full link" autocomplete="off"></label>
+    <div class="row" id="ctaRow"></div>
+  </div>
+  <div class="fs"><h3>Packs</h3>
+    <label class="f">Number of packs (pax)<input id="e_packs" type="number" inputmode="numeric" min="0" step="1" value="${esc(e.packs)}"></label>
+    <p class="mut" style="margin:-4px 0 0;font-size:14px">Each dish you select starts with this many packs. Services and rentals start at 1. You can change the quantity of each item below.</p>
+  </div>
+  <div class="fs"><h3>Select menu</h3>
+    <div class="cats" id="pickCats"></div>
+    <div id="pickList" style="margin-top:10px"></div>
+  </div>
+  <div class="fs"><h3>Selected items · quantity per item</h3><div id="picked"></div></div>
+  <div class="fs"><label class="f">Notes<textarea id="e_notes" rows="3" placeholder="Venue, allergies, deposit, set-up time…">${esc(e.notes||'')}</textarea></label></div>
+  ${e.id?'<button class="btn danger" data-x="del" style="width:100%">Delete event</button>':''}
+  </div>`;
+  showSheet();
+  ['name','date','time','status','contact','phone','messenger','notes'].forEach(k=>$('e_'+k).addEventListener('input',ev=>{if(k==='status'){const er=statusErr(draft,ev.target.value);if(er){toast(er);ev.target.value=draft.status;return}}draft[k]=ev.target.value;if(k==='phone'||k==='messenger')cta();snap()}));
+  $('e_packs').addEventListener('input',ev=>{const old=num(draft.packs),nw=Math.round(num(ev.target.value));
+    Object.entries(draft.items).forEach(([mid,it])=>{if(num(it.packs)===old){it.packs=nw;const q=$('pq_'+mid);if(q)q.value=nw;subRow(mid)}});
+    draft.packs=nw;bill();snap()});
+  sheet.onclick=evClick;sheet.oninput=evInput;
+  cta();refreshPick();renderClient();
+}
+let newAg=false;
+const agencies=()=>[...(S.settings.agencies||[])].sort((a,b)=>a.name.localeCompare(b.name));
+const agName=e=>((S.settings.agencies||[]).find(a=>a.id===e.agencyId)||{}).name||e.agency||'';
+function renderClient(){
+  const box=$('clientBox');if(!box||!draft)return;
+  const gov=draft.clientType==='Government',ags=agencies();
+  box.innerHTML=`<div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0"><button type="button" data-ct="Private" class="${gov?'':'on'}">Private</button><button type="button" data-ct="Government" class="${gov?'on':''}">Government</button></div>
+  ${gov?`<label class="f">Government agency<select id="e_agency"><option value="">Choose an agency…</option>${ags.map(a=>`<option value="${esc(a.id)}"${draft.agencyId===a.id?' selected':''}>${esc(a.name)}</option>`).join('')}<option value="__new"${newAg?' selected':''}>+ Add new agency…</option></select></label>
+  ${newAg?`<div class="row" style="margin-bottom:12px"><input id="e_newag" class="search" style="margin:0;flex:1" placeholder="e.g. DepEd Division of Manila" autocomplete="off"><button type="button" class="btn pri" data-x="addag">Add</button></div>`:''}`:''}`;
+  if(newAg){const i=$('e_newag');i.focus();i.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();addAgency()}}}
+}
+async function addAgency(){
+  const i=$('e_newag'),name=(i?.value||'').trim();if(!name){toast('Type the agency name');i?.focus();return}
+  const list=[...(S.settings.agencies||[])];let a=list.find(x=>x.name.toLowerCase()===name.toLowerCase());
+  if(!a){a={id:uid('g'),name};list.push(a);await put('settings',{...S.settings,agencies:list})}
+  draft.agencyId=a.id;draft.agency=a.name;newAg=false;renderClient();toast('Agency added');snap();
+}
+function cta(){const r=$('ctaRow');if(!r)return;const m=msgr(draft.messenger);
+  r.innerHTML=(draft.phone?`<a class="btn sm" href="${esc(telHref(draft.phone))}">Call ${esc(draft.phone)}</a>`:'')+(m?`<a class="btn sm" href="${esc(m)}" target="_blank" rel="noopener">Open Messenger</a>`:(draft.messenger?'<span class="mut" style="font-size:14px">Enter a username or an https link</span>':''))}
+function refreshPick(){
+  if(!draft)return;
+  const sel=draft.items;
+  $('pickCats').innerHTML=CATS.map(c=>{const n=Object.values(sel).filter(i=>i.cat===c[0]).length;return `<button class="cat${pickCat===c[0]?' on':''}" data-pc="${c[0]}"><i style="background:${c[2]}"></i>${c[1]}${n?' · '+n:''}</button>`}).join('');
+  const ms=menuList().filter(m=>m.cat===pickCat);
+  $('pickList').innerHTML=ms.length?ms.map(m=>`<label class="pick${sel[m.id]?' on':''}"><input type="checkbox" data-pick="${esc(m.id)}"${sel[m.id]?' checked':''}><div class="info"><b>${esc(m.name)}</b>${m.desc?`<br><span class="mut" style="font-size:14px">${esc(m.desc)}</span>`:''}</div><span class="price">${esc(money(num(m.price)))}<small class="mut"> /${unitOf(m.cat)}</small></span></label>`).join(''):`<p class="mut">No ${CAT[pickCat][1].toLowerCase()} dishes yet. Add them in the Menu tab.</p>`;
+  const ids=Object.keys(sel).sort((a,b)=>CATS.findIndex(c=>c[0]===sel[a].cat)-CATS.findIndex(c=>c[0]===sel[b].cat));
+  $('picked').innerHTML=ids.length?ids.map(mid=>{const it=sel[mid];return `<div class="prow"><div><b>${esc(it.name)}</b><small>${esc(CAT[it.cat]?.[1]||'')} · ${esc(money(num(it.price)))} / ${unitOf(it.cat)}</small></div><span class="sub" id="ps_${esc(mid)}"></span><div class="step"><button data-st="-1" data-id="${esc(mid)}" aria-label="Fewer packs">−</button><input type="number" inputmode="numeric" min="0" id="pq_${esc(mid)}" data-pq="${esc(mid)}" value="${num(it.packs)}" aria-label="Packs for ${esc(it.name)}"><button data-st="1" data-id="${esc(mid)}" aria-label="More packs">+</button></div><button class="x" data-rm="${esc(mid)}">Remove</button></div>`}).join(''):'<p class="mut">Tick dishes above. They will appear here so you can set packs per dish.</p>';
+  ids.forEach(subRow);bill();
+}
+function subRow(mid){const it=draft.items[mid],el=$('ps_'+mid);if(it&&el)el.textContent=money(num(it.price)*num(it.packs))}
+function bill(){if(!draft)return;const items=Object.values(draft.items),per=items.filter(i=>i.cat!=='services').reduce((a,i)=>a+num(i.price),0);
+  const ba=$('billAmt'),nt=total(draft);tween(ba,nt,money,ba._v||0);ba._v=nt;
+  $('billSub').textContent=items.length?`${items.length} item${items.length>1?'s':''}${per?' · '+money(per)+' food per pax':''}`:'Select dishes to compute';}
+async function evClick(e){
+  const ct=e.target.closest('[data-ct]');if(ct){draft.clientType=ct.dataset.ct;newAg=false;renderClient();snap();return}
+  if(e.target.closest('[data-x="addag"]')){addAgency();return}
+  const pc=e.target.closest('[data-pc]');if(pc){pickCat=pc.dataset.pc;refreshPick();return}
+  const st=e.target.closest('[data-st]');if(st){const mid=st.dataset.id,it=draft.items[mid];it.packs=Math.max(0,Math.round(num(it.packs)+Number(st.dataset.st)));$('pq_'+mid).value=it.packs;subRow(mid);bill();snap();return}
+  const rm=e.target.closest('[data-rm]');if(rm){delete draft.items[rm.dataset.rm];refreshPick();snap();return}
+  const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;
+  if(x==='close'){const back=draft.id;closeSheet();if(back)openSummary(back)}
+  else if(x==='save'){
+    if(!draft.name.trim()){toast('Enter the name of the event');$('e_name').focus();return}
+    if(!draft.date){toast('Choose a date');return}
+    if(draft.clientType==='Government'&&!draft.agencyId){toast('Choose a government agency or add a new one');$('e_agency')?.focus();return}
+    if(draft.clientType!=='Government'){draft.agencyId='';draft.agency=''}
+    const se=statusErr(draft,draft.status);if(se){toast(se);$('e_status').focus();return}
+    const obj={...draft,id:draft.id||uid('e'),name:draft.name.trim(),packs:num(draft.packs),updated:Date.now()};
+    selDay=obj.date;const d=pdate(obj.date);calY=d.getFullYear();calM=d.getMonth();
+    closeSheet();const pr=put('event',obj);openSummary(obj.id);buzz();toast('Event saved · '+money(total(obj)));await pr;
+  }else if(x==='del'){if(await ask('Delete "'+(draft.name||'this event')+'"? This cannot be undone.')){const i=draft.id;closeSheet();await del('event',i);toast('Event deleted')}}
+}
+function evInput(e){
+  if(e.target.id==='e_agency'){const v=e.target.value;if(v==='__new'){newAg=true;renderClient();return}newAg=false;draft.agencyId=v;draft.agency=v?agName({agencyId:v}):'';renderClient();snap();return}
+  if(e.target.id==='e_newag')return;
+  const pk=e.target.dataset.pick;
+  if(pk!==undefined){const m=S.menus[pk];if(e.target.checked&&m){buzz();setTimeout(()=>{document.querySelector(`[data-pick="${CSS.escape(pk)}"]`)?.closest('.pick')?.classList.add('bump');const row=$('ps_'+pk)?.closest('.prow');if(row&&!RM.matches)row.classList.add('pop')})}
+    if(e.target.checked&&m)draft.items[pk]={name:m.name,cat:m.cat,price:num(m.price),packs:m.cat==='services'?1:num(draft.packs)};else delete draft.items[pk];refreshPick();snap();return}
+  const pq=e.target.dataset.pq;
+  if(pq!==undefined){const it=draft.items[pq];if(it){it.packs=Math.round(num(e.target.value));subRow(pq);bill();snap()}}
+}
+
+/* ---------- event summary ---------- */
+function openSummary(id,back){
+  if(!S.events[id])return;
+  sumBack=back||'';sheetMode='summary';sumId=id;draft=null;mdraft=null;sheet.oninput=null;
+  renderSummary();showSheet();snap();
+}
+function renderSummary(){
+  const e=S.events[sumId];if(!e){closeSheet();return}
+  const d=pdate(e.date),T=total(e),P=paid(e),B=bal(e),m=msgr(e.messenger);
+  const items=Object.entries(e.items||{}).sort((a,b)=>CATS.findIndex(c=>c[0]===a[1].cat)-CATS.findIndex(c=>c[0]===b[1].cat));
+  const pays=[...(e.payments||[])].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const pct=T>0?Math.min(100,P/T*100):0;
+  const st=sheet.scrollTop;
+  sheet.innerHTML=`<div class="bar"><div class="wrap"><button class="btn ghost sm" data-s="close">‹ Back</button><b>Event summary</b><button class="btn ghost sm" data-s="edit">Edit</button></div></div>
+  <div class="hero"><div class="wrap"><span class="chip st-${esc(e.status||'Inquiry')}" style="box-shadow:0 0 0 1.5px color-mix(in srgb,var(--bandink) 60%,transparent)">${esc(e.status||'Inquiry')}</span><h2>${esc(e.name||'Untitled event')}</h2><div>${d.toLocaleDateString('en-PH',{weekday:'long',month:'long',day:'numeric',year:'numeric'})} · ${esc(t12(e.time))}</div><div style="margin-top:6px;font-weight:700">${e.clientType==='Government'?'Government · '+esc(agName(e)):'Private client'}</div></div></div>
+  <div class="wrap">
+  <div class="sec"><h2>Billing</h2><button class="btn pri sm" data-s="pay">+ Add payment</button></div>
+  <div class="card">
+    <div class="money3"><div><b data-count="${T}" data-fmt="money">${esc(money(T))}</b><span>Total bill</span></div><div><b style="color:#3f8f3a" data-count="${P}" data-fmt="money">${esc(money(P))}</b><span>Paid</span></div><div><b style="color:${B>0?'var(--red)':'#3f8f3a'}">${esc(money(Math.abs(B)))}</b><span>${B<0?'Overpaid':'Balance'}</span></div></div>
+    <div class="prog" role="img" aria-label="${Math.round(pct)}% paid"><i style="width:${pct}%"></i></div>
+    <label class="f" style="margin-bottom:6px">Status<select id="sumStatus">${STATUS.map(s=>`<option${(e.status||'Inquiry')===s?' selected':''}>${s}</option>`).join('')}</select></label>
+    <div style="margin-top:12px">${pays.length?pays.map(p=>`<div class="pay"><div class="info"><b>${esc(PM[p.method]||p.method)}</b> <span class="mut" style="font-size:14px">${esc(p.date?pdate(p.date).toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'}):'')}</span><br><small>${p.ref?'Ref '+esc(p.ref):'No reference'}${p.note?' · '+esc(p.note):''}</small></div><b>${esc(money(num(p.amount)))}</b><button class="x" data-delpay="${esc(p.id)}">Remove</button></div>`).join(''):'<p class="mut" style="margin:0">No payments yet. Add a payment before setting this event to Confirmed.</p>'}</div>
+  </div>
+  <div class="sec"><h2>Contact</h2></div>
+  <div class="card"><div class="mut" style="font-size:14px;font-weight:700">${e.clientType==='Government'?'Government · '+esc(agName(e)):'Private'}</div><b style="font-size:18px">${esc(e.contact||'No contact person')}</b><div class="mut">${esc(e.phone||'No number')}</div>
+    <div class="row" style="margin-top:10px">${e.phone?`<a class="btn sm pri" href="${esc(telHref(e.phone))}">Call</a>`:''}${m?`<a class="btn sm acc" href="${esc(m)}" target="_blank" rel="noopener">Messenger</a><span class="mut" style="font-size:13px;overflow-wrap:anywhere">${esc(m)}</span>`:''}</div></div>
+  <div class="sec"><h2>Menu</h2><span class="mut">${num(e.packs)} packs</span></div>
+  <div class="card" style="padding:8px 12px">${items.length?`<table><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Price</th><th class="n">Subtotal</th></tr></thead><tbody>${items.map(([k,i])=>`<tr><td><b>${esc(i.name)}</b><br><small class="mut">${esc(CAT[i.cat]?.[1]||'')}</small></td><td class="n">${num(i.packs)}</td><td class="n">${esc(money(num(i.price)))}<small class="mut">/${unitOf(i.cat)}</small></td><td class="n">${esc(money(num(i.price)*num(i.packs)))}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="3">Total bill</td><td class="n">${esc(money(T))}</td></tr></tfoot></table>`:'<p class="mut">No menu selected yet. Tap Edit to choose items.</p>'}</div>
+  ${e.notes?`<div class="sec"><h2>Notes</h2></div><div class="card" style="white-space:pre-wrap">${esc(e.notes)}</div>`:''}
+  <div class="row" style="margin-top:22px"><button class="btn ghost" data-s="copy">Copy summary</button><span class="sp"></span><button class="btn danger" data-s="del">Delete event</button></div>
+  </div>`;
+  sheet.scrollTop=st;
+  $('sumStatus').onchange=ev=>{const s=ev.target.value,er=statusErr(e,s);if(er){toast(er);ev.target.value=e.status||'Inquiry';return}put('event',{...e,status:s}).then(()=>{if(sheetMode==='summary')renderSummary()});toast('Status: '+s)};
+  sheet.onclick=sumClick;
+}
+async function sumClick(ev){
+  const dp=ev.target.closest('[data-delpay]');const e=S.events[sumId];if(!e)return;
+  if(dp){const p=(e.payments||[]).find(x=>x.id===dp.dataset.delpay);if(!p)return;
+    if(!await ask(`Remove the ${PM[p.method]} payment of ${money(num(p.amount))}?`,'Remove'))return;
+    const n={...e,payments:e.payments.filter(x=>x.id!==p.id)};
+    if(statusErr(n,n.status))n.status=paid(n)>0?'Confirmed':'Inquiry';
+    await put('event',n);renderSummary();toast('Payment removed');return}
+  const b=ev.target.closest('[data-s]');if(!b)return;const s=b.dataset.s;
+  if(s==='close'){if(sumBack==='coll'){sumBack='';openColl()}else closeSheet()}
+  else if(s==='edit'){const id=sumId;openEvent(id)}
+  else if(s==='pay')openPay(sumId);
+  else if(s==='copy'){try{await navigator.clipboard.writeText(summaryText(e));toast('Summary copied')}catch(x){toast('Copy was blocked by the browser')}}
+  else if(s==='del'){if(await ask('Delete "'+(e.name||'this event')+'" and its payments? This cannot be undone.')){const i=e.id;closeSheet();await del('event',i);toast('Event deleted')}}
+}
+function summaryText(e){
+  const L=[S.settings.biz,'',e.name,pdate(e.date).toLocaleDateString('en-PH',{weekday:'long',month:'long',day:'numeric',year:'numeric'})+' · '+t12(e.time),'Status: '+(e.status||'Inquiry'),'Client: '+(e.clientType==='Government'?'Government · '+agName(e):'Private'),'',`Contact: ${e.contact||'-'} · ${e.phone||'-'}`,`Packs: ${num(e.packs)}`,'','Menu:'];
+  Object.values(e.items||{}).forEach(i=>L.push(`- ${i.name} · ${num(i.packs)} × ${money(num(i.price))} = ${money(num(i.price)*num(i.packs))}`));
+  L.push('',`Total bill: ${money(total(e))}`,`Paid: ${money(paid(e))}`,`Balance: ${money(bal(e))}`);
+  (e.payments||[]).forEach(p=>L.push(`  ${p.date} · ${PM[p.method]} · ${money(num(p.amount))}${p.ref?' · Ref '+p.ref:''}`));
+  if(e.notes)L.push('','Notes: '+e.notes);
+  return L.join('\n');
+}
+
+/* ---------- collectibles ---------- */
+function openColl(){sheetMode='coll';sumId=null;draft=null;mdraft=null;sheet.oninput=null;renderColl();showSheet();snap()}
+function collEvents(){return evList().filter(e=>coll.scope==='all'||e.date.startsWith(perKey()))}
+function agGroups(list){const g={};list.filter(e=>e.clientType==='Government').forEach(e=>{const k=agKey(e);(g[k]=g[k]||{key:k,name:agName(e)||'Unnamed agency',ev:[]}).ev.push(e)});return Object.values(g).map(x=>({...x,bal:x.ev.reduce((a,e)=>a+Math.max(0,bal(e)),0),tot:x.ev.reduce((a,e)=>a+total(e),0),paid:x.ev.reduce((a,e)=>a+paid(e),0)})).sort((a,b)=>b.bal-a.bal||a.name.localeCompare(b.name))}
+function renderColl(){
+  const list=collEvents(),owe=list.filter(e=>bal(e)>0),priv=owe.filter(e=>e.clientType!=='Government'),govOwe=owe.filter(e=>e.clientType==='Government');
+  const sum=a=>a.reduce((x,e)=>x+Math.max(0,bal(e)),0),groups=agGroups(list),scopeL=coll.scope==='all'?'All time':perLabel();
+  const selG=coll.tab==='Government'&&coll.ag?groups.find(x=>x.key===coll.ag):null;
+  const st=sheet.scrollTop;
+  let h=`<div class="bar"><div class="wrap"><button class="btn ghost sm" data-c="close">‹ Back</button><b>Collectibles</b><span style="width:70px"></span></div></div>
+  <div class="hero"><div class="wrap"><div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 12px;max-width:300px"><button data-c="scope" data-v="period" class="${coll.scope==='period'?'on':''}" style="color:inherit;border-color:color-mix(in srgb,var(--bandink) 45%,transparent)">${esc(perLabel())}</button><button data-c="scope" data-v="all" class="${coll.scope==='all'?'on':''}" style="color:inherit;border-color:color-mix(in srgb,var(--bandink) 45%,transparent)">All time</button></div>
+  ${(()=>{const L=(lbl,amt,sub)=>`<div style="opacity:.85">${lbl} · ${esc(scopeL)}</div><h2 style="margin-top:2px" data-count="${amt}" data-fmt="money">${esc(money(amt))}</h2><div style="display:flex;gap:18px;flex-wrap:wrap;font-weight:700">${sub}</div>`;
+    if(selG)return L(esc(selG.name)+' · to collect',selG.bal,`<span>${selG.ev.length} event${selG.ev.length>1?'s':''}</span><span>Billed ${esc(money(selG.tot))}</span><span>Paid ${esc(money(selG.paid))}</span>`);
+    if(coll.tab==='Private')return L('Private clients · to collect',sum(priv),`<span>${priv.length} event${priv.length===1?'':'s'} with balance</span>`);
+    if(coll.tab==='Government')return L('Government clients · to collect',sum(govOwe),`<span>${groups.filter(g=>g.bal>0).length} agenc${groups.filter(g=>g.bal>0).length===1?'y':'ies'} · ${govOwe.length} event${govOwe.length===1?'':'s'} with balance</span>`);
+    return L('Total to collect',sum(owe),`<span>Private ${esc(money(sum(priv)))}</span><span>Government ${esc(money(sum(govOwe)))}</span>`)})()}</div></div>
+  <div class="wrap"><div class="seg" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px">${['all','Private','Government'].map(t=>`<button data-c="tab" data-v="${t}" class="${coll.tab===t?'on':''}">${t==='all'?'All':t}</button>`).join('')}</div>`;
+  const privHtml=()=>`<div class="sec"><h2>Private clients</h2><span class="mut">${priv.length} with balance</span></div>${priv.length?priv.map(evRow).join(''):'<p class="mut">No private balances.</p>'}`;
+  if(coll.tab==='all'||coll.tab==='Private')h+=privHtml();
+  if(coll.tab==='all'||coll.tab==='Government'){
+    if(coll.tab==='Government'){
+      h+=`<label class="f" style="margin-top:6px">Government agency<select id="collAg"><option value="">All agencies</option>${groups.map(g=>`<option value="${esc(g.key)}"${coll.ag===g.key?' selected':''}>${esc(g.name)}</option>`).join('')}</select></label>`;
+    }
+    const g=coll.tab==='Government'&&coll.ag?groups.find(x=>x.key===coll.ag):null;
+    if(g){
+      h+=`<div class="card" style="margin-top:6px"><h3 style="font-size:22px">${esc(g.name)}</h3><div class="mut" style="font-size:14px;margin-bottom:12px">${g.ev.length} event${g.ev.length>1?'s':''} · ${esc(scopeL)}</div>
+      <div class="money3"><div><b>${esc(money(g.tot))}</b><span>Total billed</span></div><div><b style="color:#3f8f3a">${esc(money(g.paid))}</b><span>Paid</span></div><div><b style="color:${g.bal>0?'var(--red)':'#3f8f3a'}">${esc(money(g.bal))}</b><span>Collectible</span></div></div>
+      <div class="row" style="margin-top:12px"><button class="btn ghost sm" data-c="copyag">Copy statement</button></div></div>
+      <div class="sec"><h2>Events</h2></div>${g.ev.map(evRow).join('')}`;
+    }else{
+      h+=`<div class="sec"><h2>Government clients</h2><span class="mut">${groups.length} agencies</span></div>${groups.length?groups.map(x=>`<button class="agrow" data-c="ag" data-v="${esc(x.key)}"><div class="info"><b>${esc(x.name)}</b><small>${x.ev.length} event${x.ev.length>1?'s':''} · billed ${esc(money(x.tot))} · paid ${esc(money(x.paid))}</small></div><b style="color:${x.bal>0?'var(--red)':'#3f8f3a'}">${esc(money(x.bal))}</b><span class="mut">›</span></button>`).join(''):'<p class="mut">No government events in this period.</p>'}`;
+    }
+  }
+  h+='</div>';
+  sheet.innerHTML=h;sheet.scrollTop=st;
+  const sel=$('collAg');if(sel)sel.onchange=()=>{coll.ag=sel.value;renderColl();stagger(sheet)};
+  sheet.onclick=collClick;
+}
+async function collClick(e){
+  const ev=e.target.closest('[data-ev]');if(ev){openSummary(ev.dataset.ev,'coll');return}
+  const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c,v=b.dataset.v;
+  if(c==='close')closeSheet();
+  else if(c==='scope'){coll.scope=v;renderColl();countAll(sheet)}
+  else if(c==='tab'){coll.tab=v;if(v!=='Government')coll.ag='';sheet.scrollTop=0;renderColl();stagger(sheet)}
+  else if(c==='ag'){coll.tab='Government';coll.ag=v;sheet.scrollTop=0;renderColl();stagger(sheet)}
+  else if(c==='copyag'){const g=agGroups(collEvents()).find(x=>x.key===coll.ag);if(!g)return;
+    const L=[S.settings.biz,'Statement of account',g.name,(coll.scope==='all'?'All time':perLabel()),''];
+    g.ev.forEach(e=>L.push(`${e.date} · ${e.name} · ${num(e.packs)} packs · Billed ${money(total(e))} · Paid ${money(paid(e))} · Balance ${money(Math.max(0,bal(e)))}`));
+    L.push('',`Total billed: ${money(g.tot)}`,`Total paid: ${money(g.paid)}`,`Total collectible: ${money(g.bal)}`);
+    try{await navigator.clipboard.writeText(L.join('\n'));toast('Statement copied')}catch(x){toast('Copy was blocked by the browser')}}
+}
+
+/* ---------- payments ---------- */
+function openPay(eid){const e=S.events[eid];if(!e)return;const b=bal(e);pay={eid,method:'cash',amount:String(b>0?b:total(e)),ref:'',date:today(),note:''};renderPay()}
+function renderPay(){
+  const e=S.events[pay.eid];if(!e){dlg.hidden=true;pay=null;return}
+  const wallet=pay.method!=='cash';
+  dlg.innerHTML=`<div class="card wide"><h3 style="font-size:20px">Add payment</h3><p class="mut" style="margin:4px 0 0">${esc(e.name)} · Total ${esc(money(total(e)))} · Balance ${esc(money(bal(e)))}</p>
+  <div class="seg">${Object.entries(PM).map(([k,v])=>`<button data-pm="${k}" class="${pay.method===k?'on':''}">${v}</button>`).join('')}</div>
+  <label class="f">Amount (${esc(S.settings.cur)})<input id="p_amt" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(pay.amount)}"></label>
+  <div id="qrBox"></div>
+  <label class="f">${wallet?'Reference number <span class="req">· required</span>':'Receipt number (optional)'}<input id="p_ref" value="${esc(pay.ref)}" autocomplete="off" placeholder="${wallet?'From the '+PM[pay.method]+' receipt':'e.g. OR 00123'}"></label>
+  <div class="two"><label class="f">Date<input id="p_date" type="date" value="${esc(pay.date)}"></label><label class="f">Note<input id="p_note" value="${esc(pay.note)}" placeholder="e.g. Downpayment"></label></div>
+  <div class="row" style="justify-content:flex-end"><button class="btn ghost" data-p="cancel">Cancel</button><button class="btn pri" data-p="save">Save payment</button></div></div>`;
+  showDlg();
+  qrBox();
+  $('p_amt').oninput=ev=>{pay.amount=ev.target.value;qrBox()};
+  ['ref','date','note'].forEach(k=>$('p_'+k).oninput=ev=>{pay[k]=ev.target.value});
+  dlg.onclick=payClick;
+}
+function qrBox(){
+  const box=$('qrBox');if(!box)return;
+  if(pay.method==='cash'){box.innerHTML='';return}
+  const a=(S.settings.pay||{})[pay.method]||{},amt=num(pay.amount),label=PM[pay.method];
+  const who=`${a.bank&&pay.method==='bank'?esc(a.bank)+' · ':''}${esc(a.name||'')}${a.number?' · '+esc(a.number):''}`;
+  if(a.qr&&isQRPh(a.qr)&&amt>0&&window.qrcode){
+    box.innerHTML=`<div class="qr"><div class="code">${qrSvg(withAmount(a.qr,amt))}</div><b>${esc(money(amt))}</b><div class="mut" style="font-size:14px">Scan with ${label} or any QR Ph app. Amount is preset.</div>${who?`<div style="font-size:14px;margin-top:4px">${who}</div>`:''}</div>`;
+  }else if(a.qr&&window.qrcode){
+    box.innerHTML=`<div class="qr"><div class="code">${qrSvg(a.qr)}</div><b>${esc(money(amt))}</b><div class="mut" style="font-size:14px">This QR can't carry an amount. Ask the client to type ${esc(money(amt))}.</div>${who?`<div style="font-size:14px;margin-top:4px">${who}</div>`:''}</div>`;
+  }else if(a.number){
+    box.innerHTML=`<div class="qr" style="text-align:left"><b style="margin:0">${esc(money(amt))}</b><div>Send to ${who}</div><div class="mut" style="font-size:14px;margin-top:6px">To show a scannable QR here, add your ${label} QR in Settings.</div></div>`;
+  }else box.innerHTML=`<div class="qr" style="text-align:left"><div>No ${label} account set up yet.</div><div class="mut" style="font-size:14px">Add your ${label} number and QR in Settings › Payment accounts.</div></div>`;
+}
+async function payClick(ev){
+  const pm=ev.target.closest('[data-pm]');if(pm){pay.method=pm.dataset.pm;renderPay();return}
+  const b=ev.target.closest('[data-p]');if(!b)return;
+  if(b.dataset.p==='cancel'){dlg.hidden=true;pay=null;return}
+  const amt=Math.round(num(pay.amount)*100)/100;
+  if(!amt){toast('Enter an amount');$('p_amt').focus();return}
+  if(pay.method!=='cash'&&!pay.ref.trim()){toast('Reference number is required for '+PM[pay.method]);$('p_ref').focus();return}
+  const e=S.events[pay.eid];if(!e)return;
+  const p={id:uid('p'),method:pay.method,amount:amt,ref:pay.ref.trim(),date:pay.date||today(),note:pay.note.trim(),at:Date.now()};
+  const n={...e,payments:[...(e.payments||[]),p]};
+  dlg.hidden=true;pay=null;
+  await put('event',n);if(sheetMode==='summary')renderSummary();
+  toast(bal(n)<=0?'Fully paid. You can set status to Paid.':(n.status==='Inquiry'?'Payment saved. You can now set Confirmed.':'Payment saved'));
+}
+
+/* ---------- QR Ph helpers ---------- */
+function tlv(s){const o=[];let i=0;while(i+4<=s.length){const id=s.slice(i,i+2),n=parseInt(s.slice(i+2,i+4),10);if(isNaN(n))return null;const v=s.slice(i+4,i+4+n);if(v.length<n)return null;o.push([id,v]);i+=4+n}return i===s.length?o:null}
+function crc16(s){let c=0xFFFF;for(const ch of new TextEncoder().encode(s)){c^=ch<<8;for(let k=0;k<8;k++)c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+function isQRPh(s){if(!s||!s.startsWith('000201'))return false;const t=tlv(s);if(!t)return false;const c=t.find(x=>x[0]==='63');return !!c&&crc16(s.slice(0,-4))===c[1].toUpperCase()}
+function withAmount(s,amt){const t=tlv(s).filter(x=>x[0]!=='63');const set=(id,v)=>{const i=t.findIndex(x=>x[0]===id);if(i>=0)t[i]=[id,v];else t.push([id,v])};set('01','12');set('54',amt.toFixed(2));t.sort((a,b)=>a[0].localeCompare(b[0]));const body=t.map(([id,v])=>id+String(v.length).padStart(2,'0')+v).join('')+'6304';return body+crc16(body)}
+function qrName(s){const t=tlv(s||'');const n=t&&t.find(x=>x[0]==='59');return n?n[1]:''}
+function qrSvg(text){try{const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag(5,2)}catch(e){return ''}}
+function loadJsQR(){return window.jsQR?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';s.onload=r;s.onerror=j;document.head.appendChild(s)})}
+async function readQR(file){
+  await loadJsQR();
+  const url=URL.createObjectURL(file),img=new Image();
+  await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src=url});
+  for(const max of [1000,1800,600]){const sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.round(img.naturalWidth*sc),h=Math.round(img.naturalHeight*sc);
+    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+    const r=jsQR(x.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'attemptBoth'});if(r&&r.data){URL.revokeObjectURL(url);return r.data}}
+  URL.revokeObjectURL(url);return '';
+}
+function setPay(k,field,val){const p=JSON.parse(JSON.stringify(S.settings.pay||{}));p[k]=p[k]||{};p[k][field]=val;return put('settings',{...S.settings,pay:p})}
+function acctHtml(k){
+  const a=(S.settings.pay||{})[k]||{},ph=isQRPh(a.qr);
+  return `<div class="acct"><h3 style="font-size:17px;margin-bottom:10px">${k==='bank'?'Bank transfer':PM[k]}</h3>
+  ${k==='bank'?`<label class="f">Bank name<input data-acct="${k}" data-fld="bank" value="${esc(a.bank||'')}" placeholder="e.g. BDO, BPI, UnionBank"></label>`:''}
+  <div class="two"><label class="f">Account name<input data-acct="${k}" data-fld="name" value="${esc(a.name||'')}" placeholder="Name on the account"></label>
+  <label class="f">${k==='bank'?'Account number':'Mobile number'}<input data-acct="${k}" data-fld="number" inputmode="${k==='bank'?'numeric':'tel'}" value="${esc(a.number||'')}" placeholder="${k==='bank'?'0000 0000 0000':'0917 123 4567'}"></label></div>
+  <div class="row">${a.qr?`<span class="${ph?'ok':'mut'}" style="font-size:14px">${ph?'✓ QR Ph code saved'+(qrName(a.qr)?' · '+esc(qrName(a.qr)):''):'QR saved (amount can’t be preset)'}</span><span class="sp"></span><button class="btn ghost sm" data-act="qrup" data-k="${k}">Replace QR</button><button class="btn danger sm" data-act="qrdel" data-k="${k}">Remove</button>`:`<button class="btn acc sm" data-act="qrup" data-k="${k}">Upload ${k==='bank'?'bank':PM[k]} QR</button><span class="mut" style="font-size:13px">A screenshot of your own receive QR</span>`}</div></div>`;
+}
+
+/* ---------- settings ---------- */
+function rSet(){
+  const s=S.settings,ne=Object.keys(S.events).length,nm=Object.keys(S.menus).length;
+  view.innerHTML=`<div class="sec" style="margin-top:0"><h2>App settings</h2></div>
+  <div class="card">
+    <label class="f">Business name<input id="s_biz" value="${esc(s.biz)}"></label>
+    <div class="two"><label class="f">Currency symbol<select id="s_cur">${['₱','$','€','£','¥','₩','RM','S$','AED'].map(c=>`<option${s.cur===c?' selected':''}>${c}</option>`).join('')}</select></label>
+    <label class="f">Default packs<input id="s_packs" type="number" inputmode="numeric" min="0" value="${esc(s.packs)}"></label></div>
+    <p class="mut" style="margin:0;font-size:14px">${mode==='cloud'?'Your data is saved to your Claude account and is private to you.':'Your data is saved in this browser on this device only.'}</p>
+  </div>
+  <div class="sec"><h2>Appearance</h2><span class="mut">Auto follows your phone</span></div>
+  <div class="seg" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 10px">${[['auto','Auto'],['light','Light'],['dark','Dark']].map(([k,n])=>`<button data-act="mode" data-v="${k}" class="${(s.mode||'auto')===k?'on':''}" aria-pressed="${(s.mode||'auto')===k}">${n}</button>`).join('')}</div>
+  <div class="themes">${THEMES.map(([k,n,b,c])=>`<button class="th${(s.theme||'red')===k?' on':''}" data-act="theme" data-v="${k}" aria-pressed="${(s.theme||'red')===k}"><span class="sw" style="background:${b}"><i style="background:${c}"></i></span>${n}</button>`).join('')}</div>
+  <div class="sec"><h2>Font style</h2></div>
+  <div class="fonts">${FONTS.map(([k,n,h,b])=>`<button class="fo${(s.font||'modern')===k?' on':''}" data-act="font" data-v="${k}" aria-pressed="${(s.font||'modern')===k}"><span class="fa" style="font-family:'${h}',${/Playfair|Merriweather/.test(h)?'Georgia,serif':'system-ui,sans-serif'}">Aa ₱1,250</span><span class="fn" style="font-family:'${b}',system-ui,sans-serif">${n}</span><small style="font-family:'${b}',system-ui,sans-serif">${h}${h!==b?' + '+b:''}</small></button>`).join('')}</div>
+  <div class="sec"><h2>Government clients</h2><span class="mut">${(s.agencies||[]).length} agencies</span></div>
+  <div class="card">
+    ${agencies().map(a=>`<div class="row" style="margin-bottom:8px"><input class="search" style="margin:0;flex:1" data-ag="${esc(a.id)}" value="${esc(a.name)}" aria-label="Agency name"><button class="btn danger sm" data-act="agdel" data-id="${esc(a.id)}">Remove</button></div>`).join('')||'<p class="mut" style="margin-top:0">No government clients yet.</p>'}
+    <div class="row" style="margin-top:6px"><input class="search" style="margin:0;flex:1" id="agNew" placeholder="New agency, e.g. DPWH Region IV-A" autocomplete="off"><button class="btn pri" data-act="agadd">Add</button></div>
+  </div>
+  <div class="sec"><h2>Payment accounts</h2></div>
+  <div class="card">
+    <p style="margin-top:0;font-size:15px">Upload the receive QR from your GCash, Maya or bank app (save it as an image first). The app reads it and puts the payment amount into the QR it shows clients.</p>
+    ${['gcash','maya','bank'].map(acctHtml).join('')}
+    <input type="file" id="qrFile" accept="image/*" hidden>
+  </div>
+  <div class="sec"><h2>Database</h2><span class="mut">${ne} events · ${nm} dishes</span></div>
+  <div class="card">
+    <p style="margin-top:0">Export a backup file to move your events and menu to another device, then import it there.</p>
+    <div class="row"><button class="btn pri" data-act="export">Export backup</button><button class="btn ghost" data-act="copy">Copy backup text</button></div>
+    <div class="row" style="margin-top:14px"><button class="btn acc" data-act="importfile">Import backup file</button><input type="file" id="impFile" accept=".json,application/json,text/plain" hidden></div>
+    <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">Or paste backup text</summary><textarea class="code" id="impText" placeholder='{"app":"caterer-planner", …}' style="margin-top:8px"></textarea><button class="btn ghost sm" data-act="importpaste" style="margin-top:8px">Import pasted text</button></details>
+    <p class="mut" style="font-size:14px;margin-bottom:0">Importing replaces all events, dishes and settings on this device.</p>
+  </div>
+  <div class="sec"><h2>Danger zone</h2></div>
+  <button class="btn danger" data-act="clear" style="width:100%">Delete all data</button>`;
+  $('s_biz').onchange=e=>put('settings',{...S.settings,biz:e.target.value.trim()||'My Catering'});
+  $('s_cur').onchange=e=>put('settings',{...S.settings,cur:e.target.value});
+  $('s_packs').onchange=e=>put('settings',{...S.settings,packs:Math.round(num(e.target.value))});
+  view.querySelectorAll('[data-ag]').forEach(i=>i.onchange=()=>{const n=i.value.trim();if(!n){i.value=(S.settings.agencies||[]).find(a=>a.id===i.dataset.ag)?.name||'';return}put('settings',{...S.settings,agencies:(S.settings.agencies||[]).map(a=>a.id===i.dataset.ag?{...a,name:n}:a)})});
+  $('agNew').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addAgencySetting()}};
+  view.querySelectorAll('[data-acct]').forEach(i=>i.onchange=()=>setPay(i.dataset.acct,i.dataset.fld,i.value.trim()));
+  $('qrFile').onchange=async e=>{const f=e.target.files[0],k=qrTarget;e.target.value='';if(!f||!k)return;
+    toast('Reading QR…');let data='';try{data=await readQR(f)}catch(x){toast('Could not load the QR reader. Check your connection and try again.');return}
+    if(!data){toast('No QR found in that image. Try a clear screenshot of the QR.');return}
+    await setPay(k,'qr',data);toast(isQRPh(data)?'QR saved. Amounts will be preset.':'QR saved, but it is not a QR Ph code, so amounts can’t be preset.')};
+  $('impFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(doImport);e.target.value=''};
+}
+function backup(){return JSON.stringify({app:'caterer-planner',version:1,exported:new Date().toISOString(),settings:S.settings,menus:Object.values(S.menus),events:Object.values(S.events)},null,1)}
+async function doExport(){
+  const data=backup(),filename='caterer-backup-'+today()+'.json';
+  try{const dl=window.claude?.use?await claude.use('downloads'):null;
+    if(dl){await dl.save({filename,data});toast('Backup saved');return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;document.body.appendChild(a);a.click();a.remove();toast('Backup saved');
+  }catch(e){toast('Download not available here. Use Copy backup text.')}
+}
+async function doCopy(){try{await navigator.clipboard.writeText(backup());toast('Backup copied. Paste it on the other device.')}catch(e){toast('Copy was blocked by the browser')}}
+async function doImport(text){
+  let d;try{d=JSON.parse(text)}catch(e){toast('That is not a valid backup');return}
+  if(!d||!Array.isArray(d.menus)||!Array.isArray(d.events)){toast('That is not a Caterer Planner backup');return}
+  const menus={},events={};
+  d.menus.forEach(m=>{if(!m||!m.name||!CAT[m.cat])return;const id=String(m.id||uid('m')).replace(/[^\w-]/g,'');menus[id]={id,cat:m.cat,name:String(m.name),price:num(m.price),desc:String(m.desc||'')}});
+  d.events.forEach(e=>{if(!e||!e.date)return;const id=String(e.id||uid('e')).replace(/[^\w-]/g,'');const items={};Object.entries(e.items||{}).forEach(([k,i])=>{if(i&&i.name)items[String(k).replace(/[^\w-]/g,'')]={name:String(i.name),cat:CAT[i.cat]?i.cat:'beef',price:num(i.price),packs:num(i.packs)}});
+    events[id]={id,name:String(e.name||''),date:String(e.date).slice(0,10),time:String(e.time||''),status:STATUS.includes(e.status)?e.status:'Inquiry',contact:String(e.contact||''),phone:String(e.phone||''),messenger:String(e.messenger||''),packs:num(e.packs),items,notes:String(e.notes||''),clientType:e.clientType==='Government'?'Government':'Private',agencyId:String(e.agencyId||'').replace(/[^\w-]/g,''),agency:String(e.agency||''),payments:(Array.isArray(e.payments)?e.payments:[]).filter(p=>p&&PM[p.method]&&num(p.amount)).map(p=>({id:String(p.id||uid('p')).replace(/[^\w-]/g,''),method:p.method,amount:num(p.amount),ref:String(p.ref||''),date:String(p.date||'').slice(0,10),note:String(p.note||''),at:num(p.at)}))}});
+  if(!await ask(`Import ${Object.keys(events).length} events and ${Object.keys(menus).length} dishes? This replaces everything currently in the app.`,'Import'))return;
+  const st={...DEF,...(d.settings||{})};st.agencies=(Array.isArray(st.agencies)?st.agencies:[]).filter(a=>a&&a.name).map(a=>({id:String(a.id||uid('g')).replace(/[^\w-]/g,''),name:String(a.name)}));
+  await replaceAll({menus,events,settings:st});
+  toast('Import complete');
+}
+async function replaceAll(n){
+  if(mode==='cloud'){
+    toast('Importing…');
+    const old=[...Object.keys(S.menus),...Object.keys(S.events)],keep=new Set([...Object.keys(n.menus),...Object.keys(n.events)]);
+    try{
+      for(const id of old)if(!keep.has(id))await dbx.doc(base+'/'+id).delete();
+      for(const m of Object.values(n.menus))await dbx.doc(base+'/'+m.id).set({...m,kind:'menu'});
+      for(const e of Object.values(n.events))await dbx.doc(base+'/'+e.id).set({...e,kind:'event'});
+      await dbx.doc(base+'/settings').set({...n.settings,kind:'settings'});
+    }catch(e){toast('Some items could not be saved. Try again.')}
+  }
+  S=n;if(mode!=='cloud')saveLocal();render();
+}
+async function doClear(){if(await ask('Delete all events, dishes and settings? Export a backup first if you may need them. This cannot be undone.','Delete all'))await replaceAll({menus:{},events:{},settings:{...DEF}}),toast('All data deleted')}
+
+/* ---------- reload safety ---------- */
+function snap(){}
+function start(d){
+  const t=new Date();calY=t.getFullYear();calM=t.getMonth();selDay=today();
+  const h=location.hash.slice(1);route=ROUTES[h]?h:(ROUTES[d?.route]?d.route:'dashboard');
+  if(d?.draft||d?.mdraft)restore=d;
+  if(d?.sumId)restore={...(restore||{}),sumId:d.sumId};
+  window.claude?.hot?.snapshot?.(()=>({route,draft,mdraft,sumId}));
+  render();initStore();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script>if('serviceWorker' in navigator&&!window.claude&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body>
+</html>
